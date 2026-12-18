@@ -1222,9 +1222,9 @@ body[data-palette="ramadan"],body[data-palette="eid-fitr"],body[data-palette="ei
 body[data-palette="durga"]{--gold:#c93b32;--champ:#f2c14e;--gold-soft:rgba(242,193,78,.15);--line:rgba(242,193,78,.24);--occ-a:#e0473a;--occ-b:#f2c14e;--occ-soft:rgba(224,71,58,.18)}
 body[data-palette="diwali"]{--gold:#d97c1e;--champ:#f7c948;--gold-soft:rgba(247,201,72,.15);--line:rgba(247,201,72,.26);--occ-a:#f7c948;--occ-b:#e0473a;--occ-soft:rgba(247,201,72,.18)}
 body[data-palette="buddha"]{--gold:#c9a45c;--champ:#f2e3b3;--gold-soft:rgba(242,227,179,.13);--occ-a:#f2e3b3;--occ-b:#e8a2b4;--occ-soft:rgba(242,227,179,.15)}
-body[data-palette="christmas"]{--gold:#35b06e;--champ:#e6c87a;--gold-soft:rgba(53,176,110,.16);--line:rgba(230,200,122,.24);--occ-a:#35b06e;--occ-b:#e0473a;--occ-soft:rgba(53,176,110,.2)}
-body[data-occasion="christmas"] #progress{background:linear-gradient(90deg,#1e6b45,#35b06e 45%,#e6c87a 75%,#e0473a)}
-body[data-occasion="christmas"] #occasionBanner{border-color:rgba(230,200,122,.8);box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 4px rgba(30,107,69,.35)}
+body[data-palette="winter-lights"]{--gold:#35b06e;--champ:#e6c87a;--gold-soft:rgba(53,176,110,.16);--line:rgba(230,200,122,.24);--occ-a:#35b06e;--occ-b:#e0473a;--occ-soft:rgba(53,176,110,.2)}
+body[data-occasion="winter-greetings"] #progress{background:linear-gradient(90deg,#1e6b45,#35b06e 45%,#e6c87a 75%,#e0473a)}
+body[data-occasion="winter-greetings"] #occasionBanner{border-color:rgba(230,200,122,.8);box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 4px rgba(30,107,69,.35)}
 body[data-palette="newyear"]{--gold:#c9a45c;--champ:#f2e3b3;--occ-a:#f2c14e;--occ-b:#9ecbff;--occ-soft:rgba(242,193,78,.18)}
 body[data-palette="winter"]{--gold:#8fb8c9;--champ:#dceef5;--gold-soft:rgba(143,184,201,.14);--line:rgba(220,238,245,.2);--occ-a:#dceef5;--occ-b:#8fb8c9;--occ-soft:rgba(220,238,245,.14)}
 body[data-palette="autumn"]{--gold:#c97b2d;--champ:#eda85c;--gold-soft:rgba(201,123,45,.15);--line:rgba(237,168,92,.22);--occ-a:#eda85c;--occ-b:#b34a2e;--occ-soft:rgba(237,168,92,.16)}
@@ -4670,14 +4670,16 @@ body:not([data-page="home"]) main{padding-top:76px}
      +/- 3 days), except Victory Day itself (16 December), which
      gets a one-day green/red theme. After the window the site returns to normal
      by itself. Higher priority wins when windows overlap
-     (e.g. Victory Day sits inside the Christmas season, so it
+     (e.g. Victory Day sits inside the winter-lights season, so it
      keeps the snow and lights; Language Day sits inside
      Ramadan some years).
    - Movable festival dates below are approximate published
      dates for 2026-2031. Ramadan and the two Eids depend on
      moon sighting and may shift by a day; the 7-day window
      covers that. Preview any look with ?occasion=<key>,
-     e.g. ?occasion=christmas or ?occasion=eid-fitr.
+     e.g. ?occasion=winter-greetings or ?occasion=eid-fitr.
+     Late December keeps the snow, lights and tree colours,
+     with Winter Greetings text only.
    ============================================================ */
 (function(){
   "use strict";
@@ -4702,7 +4704,7 @@ body:not([data-page="home"]) main{padding-top:76px}
     "boishakh":{p:"boishakh",fx:"petals",g:"bunting",i:"sun",pr:80,c:["#d6453a","#f5efe3","#f2c14e"],t:"শুভ নববর্ষ!",s:"পহেলা বৈশাখের আন্তরিক শুভেচ্ছা · Happy Bengali New Year"},
     "victory":{p:"victory",fx:"snow",g:"lights",i:"flag",pr:82,c:["#ffffff","#dceef5","#35b06e","#e0473a"],t:"মহান বিজয় দিবসের শুভেচ্ছা",s:"১৬ই ডিসেম্বর · বীর মুক্তিযোদ্ধাদের প্রতি গভীর শ্রদ্ধা — Happy Victory Day, Bangladesh"},
     /* 16 December itself: one-day Bangladesh green/red Victory Day theme,
-       highest priority so it replaces the Christmas-mixed look that day
+       highest priority so it replaces the winter-lights look that day
        and reverts automatically on 17 December. */
     "victory-day":{p:"victory",fx:"petals",g:"bunting",i:"flag",pr:95,c:["#006a4e","#35b06e","#f42a41","#f5efe3"],t:"মহান বিজয় দিবসের শুভেচ্ছা",s:"১৬ই ডিসেম্বর · বীর মুক্তিযোদ্ধাদের প্রতি গভীর শ্রদ্ধা — Happy Victory Day, Bangladesh"},
     "mourning":{p:"solemn",fx:"petals",g:"none",i:"poppy",pr:85,c:["#d8cfb8","#8a7a5c"],t:"জাতীয় শোক দিবস",s:"গভীর শ্রদ্ধায় স্মরণ করছি — ১৫ই আগস্ট · National Mourning Day, Bangladesh"},
@@ -4718,8 +4720,8 @@ body:not([data-page="home"]) main{padding-top:76px}
     "vaisakhi":{p:"orange",fx:"confetti",g:"bunting",i:"sun",pr:65,c:["#f08c2e","#f7c948","#f5efe3"],t:"শুভ বৈশাখী",s:"Happy Vaisakhi to everyone celebrating"},
     "gurunanak":{p:"orange",fx:"embers",g:"lights",i:"flame",pr:65,c:["#f7c948","#f08c2e","#f5efe3"],t:"গুরু নানকের জন্মবার্ষিকীর শুভেচ্ছা",s:"Happy Gurpurab — greetings on Guru Nanak's birth anniversary"},
     "easter":{p:"easter",fx:"petals",g:"bunting",i:"egg",pr:65,c:["#b7d69a","#e8a2b4","#f2e3b3"],t:"Happy Easter · শুভ ইস্টার",s:"Wishing you a peaceful Easter weekend, wherever you are celebrating"},
-    "christmas":{p:"christmas",fx:"snow",g:"lights",i:"tree",pr:74,c:["#ffffff","#e6c87a","#35b06e","#e0473a","#dceef5"],t:"Season's Greetings · শীতের শুভেচ্ছা",s:"Christmas lights over London, snow in the air — wishing you peace and joy this festive season, from London with love"},
-    "christmas-victory":{p:"christmas",fx:"snow",g:"lights",i:"tree",pr:84,c:["#ffffff","#dceef5","#35b06e","#e0473a","#e6c87a"],t:"মহান বিজয় দিবসের শুভেচ্ছা",s:"১৬ই ডিসেম্বর · বীর মুক্তিযোদ্ধাদের প্রতি গভীর শ্রদ্ধা — season's greetings from London"},
+    "winter-greetings":{p:"winter-lights",fx:"snow",g:"lights",i:"tree",pr:74,c:["#ffffff","#e6c87a","#35b06e","#e0473a","#dceef5"],t:"Winter Greetings · শীতের শুভেচ্ছা",s:"Snow in the air and lights over London — wishing you peace, warmth and joy this winter, from London with love"},
+    "winter-victory":{p:"winter-lights",fx:"snow",g:"lights",i:"tree",pr:84,c:["#ffffff","#dceef5","#35b06e","#e0473a","#e6c87a"],t:"মহান বিজয় দিবসের শুভেচ্ছা",s:"১৬ই ডিসেম্বর · বীর মুক্তিযোদ্ধাদের প্রতি গভীর শ্রদ্ধা — winter greetings from London · শীতের শুভেচ্ছা"},
     "newyear":{p:"newyear",fx:"fireworks",g:"lights",i:"sparkle",pr:78,c:["#f2c14e","#9ecbff","#e86aa8","#7fd6a4","#f5efe3"],t:"Happy New Year · শুভ নববর্ষ",s:"31st night greetings — best wishes for the year ahead"},
     "st-george":{p:"uk",fx:"confetti",g:"bunting",i:"flag",pr:58,c:["#e0473a","#f5efe3","#9ecbff"],t:"Happy St George's Day",s:"23 April — celebrating England's patron saint"},
     "st-andrew":{p:"uk",fx:"confetti",g:"bunting",i:"flag",pr:58,c:["#9ecbff","#f5efe3"],t:"Happy St Andrew's Day",s:"30 November — celebrating Scotland's patron saint"},
@@ -4736,7 +4738,7 @@ body:not([data-page="home"]) main{padding-top:76px}
     "may-day":{p:"uk",fx:"petals",g:"bunting",i:"sun",pr:57,c:["#e0473a","#f2c14e","#f5efe3"],t:"May Day · মে দিবস",s:"1 May — May Day greetings from London"},
     "spring":{p:"spring",fx:"petals",g:"none",i:"leaf",pr:10,c:["#e88aa0","#f2c14e","#b7d69a"],t:"Spring in London",s:"Blossom on the streets and longer evenings — বসন্তের শুভেচ্ছা"},
     "summer":{p:"summer",fx:"embers",g:"none",i:"sun",pr:10,c:["#ffd98a","#7fc8bc","#f5efe3"],t:"Summer in London",s:"Long golden evenings by the Thames — গ্রীষ্মের শুভেচ্ছা"},
-    "winter":{p:"winter",fx:"snow",g:"lights",i:"snow",pr:10,c:["#ffffff","#dceef5"],t:"Winter in London",s:"Snowy evenings and warm karak tea — শীতের শুভেচ্ছা"},
+    "winter":{p:"winter",fx:"snow",g:"lights",i:"snow",pr:10,c:["#ffffff","#dceef5"],t:"Winter Greetings · শীতের শুভেচ্ছা",s:"Snowy evenings and warm karak tea in London — wishing you a warm and peaceful winter"},
     "autumn":{p:"autumn",fx:"leaves",g:"none",i:"leaf",pr:10,c:["#eda85c","#b34a2e","#c97b2d","#8a5a2b"],t:"Autumn in London",s:"Golden leaves over the Thames — শরতের শুভেচ্ছা"}
   };
   /* Fixed annual dates: key, month, day, daysBefore, daysAfter (>=7 days total) */
@@ -4744,8 +4746,8 @@ body:not([data-page="home"]) main{padding-top:76px}
     ["falgun",2,13,3,3],["language",2,21,3,3],["independence",3,26,3,3],
     ["boishakh",4,14,3,3],["mourning",8,15,3,3],["victory",12,16,3,0],          /* 13–16 Dec only: Victory Day window ends on the day */
     ["victory-day",12,16,0,0],          /* 16 Dec only: green/red Victory Day, then reverts */
-    ["christmas-victory",12,16,6,0],    /* 10–16 Dec: Christmas vibe + Victory Day together */
-    ["christmas",12,20,3,4],            /* 17–24 Dec: Christmas look */
+    ["winter-victory",12,16,6,0],       /* 10–16 Dec: winter lights + Victory Day; Victory greeting ends 16 Dec */
+    ["winter-greetings",12,20,3,4],     /* 17–24 Dec: snow/lights/tree-colour look, Winter Greetings only */
     ["newyear",12,31,6,1],              /* 25 Dec–1 Jan: New Year look */
     ["burns",1,25,3,3],["st-david",3,1,3,3],["st-patrick",3,17,3,3],
     ["st-george",4,23,3,3],["halloween",10,31,3,3],["bonfire",11,5,3,3],
