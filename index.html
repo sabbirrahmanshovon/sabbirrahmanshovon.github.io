@@ -3470,6 +3470,8 @@ body:not([data-page="home"]) main{padding-top:76px}
       vlTitle.textContent=title;vlYt.href='https://www.youtube.com/watch?v='+id;
       box.classList.add('open');document.body.style.overflow='hidden';vlClose.focus();
     }
+    function openDeepLink(){var m=location.hash.match(/^#\/videos\/([A-Za-z0-9_-]{11})$/);if(!m)return;var v=YT_VIDEOS.filter(function(x){return x[0]===m[1];})[0];if(v)setTimeout(function(){play(v[0],v[1]);},350);}
+    window.addEventListener('hashchange',openDeepLink);openDeepLink();
     var byViews=YT_VIDEOS.slice().sort(function(a,b){return b[3]-a[3];});
     var byDate=YT_VIDEOS.slice().sort(function(a,b){return (b[4]||'').localeCompare(a[4]||'');});
     var shorts=byDate.filter(function(v){return v[2]==='s';});
@@ -3663,6 +3665,14 @@ body:not([data-page="home"]) main{padding-top:76px}
      official link), sourceLabel, body (HTML paragraphs).
      ============================================================ */
   var BLOG_POSTS=[
+    {date:'20 December 2026',category:'Daily Vlog / London Life',img:'https://i.ytimg.com/vi/2qISocJ0gf4/maxresdefault.jpg',featured:true,pinned:true,badge:'✦ New video · Latest update',slug:'our-office-annual-party-london-2026',alt:'Our Office Annual Party in London — YouTube thumbnail',
+     title:'Our Office Annual Party in London | Sunlight Group End of Year Event Vlog | 2026',
+     excerpt:'Our office annual party night in London — travelling together, dinner, laughter, awards and a full dance floor. I also received a trophy I did not expect: Best Carer Notes 2026. Watch the full vlog here.',
+     metaTitle:'Our Office Annual Party in London | Sunlight Group End of Year Event Vlog | 2026',
+     metaDesc:'Office annual party vlog in London: dinner, laughter, awards, dance and Best Carer Notes 2026 trophy. Watch on Sabbir Rahman Shovon website and YouTube.',
+     tags:'office annual party, London vlog, daily vlog, UK life, Bangladeshi in UK',
+     source:'https://www.youtube.com/watch?v=2qISocJ0gf4',sourceLabel:'Watch on YouTube',
+     body:'<p><img src="https://i.ytimg.com/vi/2qISocJ0gf4/maxresdefault.jpg" alt="Our Office Annual Party in London — YouTube thumbnail" style="width:100%;height:auto;border-radius:12px" /></p><p><em>Our Office Annual Party Night — a night I will remember.</em></p><p>We travelled together by train and bus, enjoyed a beautiful dinner, shared lots of laughter and conversations with colleagues, celebrated the award winners, and ended the night on the dance floor. I also received a trophy I did not expect: <strong>Best Carer Notes 2026</strong>.</p><h2>Highlights</h2><ul><li>Journey together to the venue</li><li>Dinner and conversations with colleagues</li><li>Award moments, including my Best Carer Notes 2026 trophy</li><li>Everyone dancing together</li></ul><p>Thank you to all my wonderful colleagues for such a lovely evening.</p><p><a href="#/videos/2qISocJ0gf4">▶ Watch the video here on my website</a> or <a href="https://www.youtube.com/watch?v=2qISocJ0gf4" target="_blank" rel="noopener">watch on YouTube</a>.</p><p>What is the best moment from your office party? Tell me in the comments on YouTube.</p><p>#OfficeParty #LondonVlog #DailyVlog #UKLife #BangladeshiInUK</p>'},
     {date:'19 December 2026',category:'Bangladesh / Probashi news',img:__IMG.i44,featured:true,pinned:true,badge:'✦ Probashi news · Latest update',slug:'probashi-card-announced-applications-not-open',alt:'Illustration of the Bangladesh flag waving beside Tower Bridge and the River Thames in London at dawn — cover image',
      title:'Probashi Card announced for over 10 million Bangladeshi expatriates — applications not open yet',
      excerpt:'Announced on 18 December 2026, the Probashi Card aims to encourage remittances through legal channels and expand healthcare, education and legal support for expatriates’ families in Bangladesh. No launch date, eligibility rule or application process has been announced yet — do not pay anyone who offers to make the card for you. Wait for the official rules.',
