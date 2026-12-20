@@ -3484,7 +3484,7 @@ body:not([data-page="home"]) main{padding-top:76px}
     function card(v,rank){
       var b=document.createElement('button');b.type='button';b.className='yt-card';
       b.setAttribute('aria-label','Play video: '+v[1]);
-      b.innerHTML='<span class="yt-thumb"><img src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg" alt="'+esc(v[1])+' — YouTube thumbnail" loading="lazy" decoding="async" width="480" height="360" />'
+      b.innerHTML='<span class="yt-thumb"><img src="https://i.ytimg.com/vi/'+v[0]+'/'+(v[0]==='2qISocJ0gf4'?'maxresdefault':'hqdefault')+'.jpg" alt="'+esc(v[1])+' — YouTube thumbnail" loading="lazy" decoding="async" width="480" height="360" />'
         +(rank?'<span class="rank">#'+rank+'</span>':'')
         +'<span class="cplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>'
         +(v[5]?'<span class="dur">'+fmtDur(v[5])+'</span>':'')+'</span>'
