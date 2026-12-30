@@ -4041,8 +4041,9 @@ body:not([data-page="home"]) main{padding-top:76px}
 
   /* Blog reader */
   var reader=document.getElementById('reader');
-  function setPostMeta(post){
-    if(!post||!post.metaTitle)return;
+  function setPostMeta(post,idx){
+    if(!post)return;
+    post={slug:postSlug(post,idx),metaTitle:post.metaTitle||post.title,metaDesc:post.metaDesc||post.excerpt,img:post.img,alt:post.alt,title:post.title};
     document.title=post.metaTitle+' | Sabbir Rahman Shovon';
     var set=function(sel,val){var el=document.querySelector(sel);if(el)el.setAttribute('content',val);};
     set('meta[name="description"]',post.metaDesc);
@@ -4060,7 +4061,7 @@ body:not([data-page="home"]) main{padding-top:76px}
   function openPost(idx){
     var post=BLOG_POSTS[idx];if(!post)return;
     var rImg=document.getElementById('readerImg');rImg.src=post.img;rImg.alt=post.alt||post.title;
-    setPostMeta(post);
+    setPostMeta(post,idx);
     var slug=postSlug(post,idx);if(location.hash!=='#/blog/'+slug){history.replaceState(null,'','#/blog/'+slug);}rImg.classList.toggle('ebook-img',post.category==='Ebooks');
     document.getElementById('readerTag').textContent=post.category+' · '+post.date;
     document.getElementById('readerCap').textContent=post.excerpt;
